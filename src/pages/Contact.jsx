@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 // Reemplazar por la Access Key que te envía Web3Forms por correo
-const ACCESS_KEY = 'TU_ACCESS_KEY_DE_WEB3FORMS'
+const ACCESS_KEY = 'ea64f2f0-0168-455a-ac9e-4266c78d6c3c'
 
 const FORMULARIO_VACIO = { nombre: '', email: '', mensaje: '' }
 

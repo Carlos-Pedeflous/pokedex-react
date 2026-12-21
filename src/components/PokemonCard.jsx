@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const IMAGEN_POR_DEFECTO =
   'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png'
 
-function PokemonCard({ pokemon, onEditar }) {
+function PokemonCard({ pokemon, onEditar, onEliminar }) {
   return (
     <article className="tarjeta">
       <img src={pokemon.imagen || IMAGEN_POR_DEFECTO} alt={pokemon.nombre} />
@@ -15,6 +15,9 @@ function PokemonCard({ pokemon, onEditar }) {
         </Link>
         <button className="boton boton-secundario" onClick={() => onEditar(pokemon)}>
           Editar
+        </button>
+        <button className="boton boton-peligro" onClick={() => onEliminar(pokemon.id)}>
+          Eliminar
         </button>
       </div>
     </article>

@@ -4,7 +4,7 @@ import PokemonForm from '../components/PokemonForm.jsx'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 
-function Pokemons({ pokemons, cargando, error, onAgregar, onEditar }) {
+function Pokemons({ pokemons, cargando, error, onAgregar, onEditar, onEliminar }) {
   const [pokemonEditando, setPokemonEditando] = useState(null)
 
   const handleGuardar = (pokemon) => {
@@ -13,6 +13,15 @@ function Pokemons({ pokemons, cargando, error, onAgregar, onEditar }) {
       setPokemonEditando(null)
     } else {
       onAgregar(pokemon)
+    }
+  }
+
+  const handleEliminar = (id) => {
+    if (window.confirm('¿Seguro que querés eliminar este Pokémon?')) {
+      onEliminar(id)
+      if (pokemonEditando && pokemonEditando.id === id) {
+        setPokemonEditando(null)
+      }
     }
   }
 
@@ -40,6 +49,7 @@ function Pokemons({ pokemons, cargando, error, onAgregar, onEditar }) {
             key={pokemon.id}
             pokemon={pokemon}
             onEditar={setPokemonEditando}
+            onEliminar={handleEliminar}
           />
         ))}
       </div>

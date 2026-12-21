@@ -62,6 +62,11 @@ function App() {
     setPokemons(pokemons.map((p) => (p.id === pokemonEditado.id ? pokemonEditado : p)))
   }
 
+  // DELETE
+  const eliminarPokemon = (id) => {
+    setPokemons(pokemons.filter((p) => p.id !== id))
+  }
+
   return (
     <>
       <Navbar />
@@ -77,6 +82,7 @@ function App() {
                 error={error}
                 onAgregar={agregarPokemon}
                 onEditar={editarPokemon}
+                onEliminar={eliminarPokemon}
               />
             }
           />

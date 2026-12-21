@@ -1,11 +1,14 @@
 import PokemonCard from '../components/PokemonCard.jsx'
+import PokemonForm from '../components/PokemonForm.jsx'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 
-function Pokemons({ pokemons, cargando, error }) {
+function Pokemons({ pokemons, cargando, error, onAgregar }) {
   return (
     <section>
       <h2>Pokémon</h2>
+
+      <PokemonForm onGuardar={onAgregar} />
 
       {cargando && <Loader texto="Cargando Pokémon..." />}
       {error && <ErrorMessage mensaje={error} />}

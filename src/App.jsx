@@ -52,6 +52,11 @@ function App() {
     obtenerPokemons()
   }, [])
 
+  // CREATE: la PokéAPI no permite guardar cambios, así que se manejan con el estado de React
+  const agregarPokemon = (nuevoPokemon) => {
+    setPokemons([...pokemons, { ...nuevoPokemon, id: Date.now() }])
+  }
+
   return (
     <>
       <Navbar />
@@ -65,6 +70,7 @@ function App() {
                 pokemons={pokemons}
                 cargando={cargando}
                 error={error}
+                onAgregar={agregarPokemon}
               />
             }
           />

@@ -57,6 +57,11 @@ function App() {
     setPokemons([...pokemons, { ...nuevoPokemon, id: Date.now() }])
   }
 
+  // UPDATE
+  const editarPokemon = (pokemonEditado) => {
+    setPokemons(pokemons.map((p) => (p.id === pokemonEditado.id ? pokemonEditado : p)))
+  }
+
   return (
     <>
       <Navbar />
@@ -71,6 +76,7 @@ function App() {
                 cargando={cargando}
                 error={error}
                 onAgregar={agregarPokemon}
+                onEditar={editarPokemon}
               />
             }
           />

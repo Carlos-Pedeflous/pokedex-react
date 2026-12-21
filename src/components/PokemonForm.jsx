@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 const FORMULARIO_VACIO = { nombre: '', tipo: '', imagen: '' }
 
-function PokemonForm({ onGuardar }) {
-  const [form, setForm] = useState(FORMULARIO_VACIO)
+function PokemonForm({ pokemonInicial, onGuardar, onCancelar }) {
+  const [form, setForm] = useState(pokemonInicial || FORMULARIO_VACIO)
   const [error, setError] = useState('')
 
   const handleChange = (e) => {
@@ -23,7 +23,7 @@ function PokemonForm({ onGuardar }) {
 
   return (
     <form className="formulario" onSubmit={handleSubmit}>
-      <h2>Agregar Pokémon</h2>
+      <h2>{pokemonInicial ? 'Editar Pokémon' : 'Agregar Pokémon'}</h2>
 
       <label htmlFor="nombre">Nombre</label>
       <input id="nombre" name="nombre" value={form.nombre} onChange={handleChange} />
@@ -38,8 +38,13 @@ function PokemonForm({ onGuardar }) {
 
       <div className="formulario-botones">
         <button type="submit" className="boton">
-          Agregar
+          {pokemonInicial ? 'Guardar cambios' : 'Agregar'}
         </button>
+        {pokemonInicial && (
+          <button type="button" className="boton boton-secundario" onClick={onCancelar}>
+            Cancelar
+          </button>
+        )}
       </div>
     </form>
   )

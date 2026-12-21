@@ -1,14 +1,31 @@
+import { useState } from 'react'
 import PokemonCard from '../components/PokemonCard.jsx'
 import PokemonForm from '../components/PokemonForm.jsx'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 
-function Pokemons({ pokemons, cargando, error, onAgregar }) {
+function Pokemons({ pokemons, cargando, error, onAgregar, onEditar }) {
+  const [pokemonEditando, setPokemonEditando] = useState(null)
+
+  const handleGuardar = (pokemon) => {
+    if (pokemonEditando) {
+      onEditar(pokemon)
+      setPokemonEditando(null)
+    } else {
+      onAgregar(pokemon)
+    }
+  }
+
   return (
     <section>
       <h2>Pokémon</h2>
 
-      <PokemonForm onGuardar={onAgregar} />
+      <PokemonForm
+        key={pokemonEditando ? pokemonEditando.id : 'nuevo'}
+        pokemonInicial={pokemonEditando}
+        onGuardar={handleGuardar}
+        onCancelar={() => setPokemonEditando(null)}
+      />
 
       {cargando && <Loader texto="Cargando Pokémon..." />}
       {error && <ErrorMessage mensaje={error} />}
@@ -19,7 +36,11 @@ function Pokemons({ pokemons, cargando, error, onAgregar }) {
 
       <div className="grilla">
         {pokemons.map((pokemon) => (
-          <PokemonCard key={pokemon.id} pokemon={pokemon} />
+          <PokemonCard
+            key={pokemon.id}
+            pokemon={pokemon}
+            onEditar={setPokemonEditando}
+          />
         ))}
       </div>
     </section>

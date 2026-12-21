@@ -1,3 +1,4 @@
+import PokemonCard from '../components/PokemonCard.jsx'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 
@@ -9,11 +10,15 @@ function Pokemons({ pokemons, cargando, error }) {
       {cargando && <Loader texto="Cargando Pokémon..." />}
       {error && <ErrorMessage mensaje={error} />}
 
-      <ul>
+      {!cargando && !error && pokemons.length === 0 && (
+        <p className="mensaje">No hay Pokémon para mostrar.</p>
+      )}
+
+      <div className="grilla">
         {pokemons.map((pokemon) => (
-          <li key={pokemon.id}>{pokemon.nombre}</li>
+          <PokemonCard key={pokemon.id} pokemon={pokemon} />
         ))}
-      </ul>
+      </div>
     </section>
   )
 }

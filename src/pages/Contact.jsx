@@ -1,10 +1,16 @@
 import { useState } from 'react'
 
+// Reemplazar por la Access Key que te envía Web3Forms por correo
+const ACCESS_KEY = 'TU_ACCESS_KEY_DE_WEB3FORMS'
+
 const FORMULARIO_VACIO = { nombre: '', email: '', mensaje: '' }
 
 function Contact() {
   const [form, setForm] = useState(FORMULARIO_VACIO)
   const [errores, setErrores] = useState({})
+  const [enviando, setEnviando] = useState(false)
+  const [enviado, setEnviado] = useState(false)
+  const [errorEnvio, setErrorEnvio] = useState('')
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -26,10 +32,43 @@ function Contact() {
     return nuevosErrores
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    setEnviado(false)
+    setErrorEnvio('')
+
     const nuevosErrores = validar()
     setErrores(nuevosErrores)
+    if (Object.keys(nuevosErrores).length > 0) return
+
+    setEnviando(true)
+    try {
+      const respuesta = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          name: form.nombre,
+          email: form.email,
+          message: form.mensaje,
+        }),
+      })
+      const resultado = await respuesta.json()
+
+      if (resultado.success) {
+        setEnviado(true)
+        setForm(FORMULARIO_VACIO)
+      } else {
+        setErrorEnvio('No se pudo enviar el mensaje. Intentá de nuevo.')
+      }
+    } catch {
+      setErrorEnvio('Ocurrió un error de conexión. Intentá de nuevo.')
+    } finally {
+      setEnviando(false)
+    }
   }
 
   return (
@@ -49,9 +88,12 @@ function Contact() {
         <textarea id="mensaje" name="mensaje" rows="5" value={form.mensaje} onChange={handleChange} />
         {errores.mensaje && <p className="texto-error">{errores.mensaje}</p>}
 
-        <button type="submit" className="boton">
-          Enviar
+        <button type="submit" className="boton" disabled={enviando}>
+          {enviando ? 'Enviando...' : 'Enviar'}
         </button>
+
+        {enviado && <p className="texto-exito">¡Mensaje enviado correctamente!</p>}
+        {errorEnvio && <p className="texto-error">{errorEnvio}</p>}
       </form>
     </section>
   )

@@ -1,0 +1,195 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f2f2;
+  color: #222;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background-color: #e3350d;
+  color: white;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar-links a.active {
+  text-decoration: underline;
+}
+
+/* Contenedor general */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h2 {
+  margin-bottom: 16px;
+}
+
+/* Botones */
+.boton {
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3b4cca;
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background-color: #777;
+}
+
+.boton-peligro {
+  background-color: #c62828;
+}
+
+/* Inicio */
+.inicio {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.inicio p {
+  margin-bottom: 20px;
+}
+
+/* Grilla de tarjetas */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.tarjeta {
+  background-color: white;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.tarjeta h3 {
+  text-transform: capitalize;
+  margin: 8px 0 4px;
+}
+
+.tipo {
+  text-transform: capitalize;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.tarjeta-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Formularios */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 500px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.formulario input,
+.formulario textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.formulario-botones {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.texto-error {
+  color: #c62828;
+  font-size: 14px;
+}
+
+.texto-exito {
+  color: #2e7d32;
+  font-size: 14px;
+}
+
+/* Mensajes */
+.mensaje {
+  text-align: center;
+  margin: 24px 0;
+}
+
+.mensaje-error {
+  color: #c62828;
+}
+
+/* Detalle */
+.detalle {
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 24px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.detalle img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.detalle h2 {
+  text-transform: capitalize;
+}
+
+.detalle p {
+  margin-bottom: 8px;
+}

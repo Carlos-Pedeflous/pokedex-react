@@ -16,6 +16,11 @@ function Pokemons({ pokemons, cargando, error, onAgregar, onEditar, onEliminar }
     }
   }
 
+  const handleEditar = (pokemon) => {
+    setPokemonEditando(pokemon)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const handleEliminar = (id) => {
     if (window.confirm('¿Seguro que querés eliminar este Pokémon?')) {
       onEliminar(id)
@@ -48,7 +53,7 @@ function Pokemons({ pokemons, cargando, error, onAgregar, onEditar, onEliminar }
           <PokemonCard
             key={pokemon.id}
             pokemon={pokemon}
-            onEditar={setPokemonEditando}
+            onEditar={handleEditar}
             onEliminar={handleEliminar}
           />
         ))}

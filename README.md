@@ -28,7 +28,7 @@ Como la PokéAPI no permite guardar modificaciones, los cambios del CRUD se mane
 1. Clonar el repositorio:
 
    ```bash
-   git clone URL_DEL_REPOSITORIO
+   git clone https://github.com/Carlos-Pedeflous/pokedex-react.git
    ```
 
 2. Entrar a la carpeta del proyecto:

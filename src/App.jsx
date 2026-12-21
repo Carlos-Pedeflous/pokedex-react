@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Home from './pages/Home.jsx'
 import Pokemons from './pages/Pokemons.jsx'
+import PokemonDetail from './pages/PokemonDetail.jsx'
 import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -66,6 +67,10 @@ function App() {
                 error={error}
               />
             }
+          />
+          <Route
+            path="/pokemons/:id"
+            element={<PokemonDetail pokemons={pokemons} cargando={cargando} error={error} />}
           />
           <Route path="/contacto" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

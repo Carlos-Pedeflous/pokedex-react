@@ -193,3 +193,16 @@ h2 {
 .detalle p {
   margin-bottom: 8px;
 }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .formulario {
+    max-width: 100%;
+  }
+}
